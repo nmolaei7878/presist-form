@@ -1,4 +1,4 @@
-import { Row } from '@/app/types/row';
+import { Row } from '@/app/(step)/_shared/types/row';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -31,10 +31,8 @@ export const useWizardStore = create<WizardState>()(
       setHasHydrated: () => set({ hasHydrated: true }),
 
       reset: () => {
-        // 1️⃣ Clear Zustand state
         set({ ...initialState });
 
-        // 2️⃣ Clear persisted storage
         if (typeof window !== 'undefined') {
           localStorage.removeItem('wizard-storage');
         }

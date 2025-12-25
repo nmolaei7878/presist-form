@@ -1,8 +1,9 @@
 'use client';
 
-import { StepNavigation } from '@/app/components/StepNavigation';
-import { TableForm } from '@/app/components/TableForm';
-import { useWizardStore } from '@/app/store';
+import { StepNavigation } from '@/app/(step)/_shared/components/StepNavigation';
+import { TableForm } from '@/app/(step)/_shared/components/TableForm';
+import { useWizardStore } from '@/app/(step)/_shared/store';
+import { Title } from '@/app/_shared/components/Title';
 
 export default function Step1() {
   const step1 = useWizardStore((s) => s.step1);
@@ -10,7 +11,7 @@ export default function Step1() {
 
   return (
     <main>
-      <h1>Step 1</h1>
+      <Title level={3}>Step 1</Title>
 
       <TableForm
         defaultValues={step1}
