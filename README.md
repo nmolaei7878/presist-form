@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Installation
 
-## Getting Started
-
-First, run the development server:
+After cloning the repository, navigate to the root folder and run:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+#### Watch `localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> you will need nodejs installed on your computer
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+The project follows a fully modular folder structure. Any query,
+component, hook, or validation schema related to a specific feature is
+placed next to its own page. This improves discoverability and prevents
+scattered files.
 
-To learn more about Next.js, take a look at the following resources:
+- UI components
+- Query + Async API functions
+- Zod schemas
+- Custom hooks
+- Types & mappers
+- Local utils
+- i18n
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+├── app
+│   ├── (step)
+│   │   ├── hooks
+│   │   ├── components
+│   │   ├── constants
+│   │   ├── store
+│   │   ├── types
+│   │   └── page.tsx
+----------------------
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Global Layer (`shared/`)
 
-## Deploy on Vercel
+This folder contains:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Global configs
+- Error handling utilities
+- Reusable hooks
+- Reusable components
+- Wrappers and providers used across the entire application
